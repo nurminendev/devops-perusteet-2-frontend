@@ -17,7 +17,7 @@ if(process.env.NODE_ENV !== 'production') {
     const __dirname = path.dirname(new URL(import.meta.url).pathname)
     const dotenvPath = path.join(__dirname, '.env')
 
-    const result = dotenv.config({ path: dotenvPath })
+    const result = dotenv.config({ path: dotenvPath, quiet: true })
     
     if (result.error) {
         console.error(`Cannot find dotenv file at ${dotenvPath}, please add or set environment variables in console`)
