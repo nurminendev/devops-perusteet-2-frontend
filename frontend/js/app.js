@@ -7,8 +7,8 @@
 //
 
 
-// Täysi URL backendiin
-const backendUrl = 'http://192.168.1.144:4000'
+// Backendin osoite. Tyhjä = sama osoite kuin frontendillä: Cloudflare Tunnel ohjaa /api-kutsut backendiin
+const backendUrl = ''
 
 // Muuttuja johon tallennetaan TODO avain
 let todoAvain = ''
