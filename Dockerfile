@@ -8,7 +8,7 @@
 # ------------------
 # package.json cache
 # ------------------
-FROM node:22.12.0-bookworm-slim AS deps
+FROM node:26-slim AS deps
 
 WORKDIR /tmp
 
@@ -18,14 +18,14 @@ COPY package.json ./
 # ---------------------
 # Builder
 # ---------------------
-FROM node:22.12.0-bookworm-slim AS builder
+FROM node:26-slim AS builder
 
 WORKDIR /app/tmp
 
 COPY --from=deps /tmp ./
 COPY package-lock.json  ./
 
-RUN npm install --omit=dev
+RUN npm ci --omit=dev
 
 COPY . /app/tmp
 
@@ -33,7 +33,7 @@ COPY . /app/tmp
 # ---------------------
 # Final image
 # ---------------------
-FROM node:22.12.0-bookworm-slim AS web
+FROM node:26-slim AS web
 
 ARG NODE_ENV=production
 ENV NODE_ENV=$NODE_ENV
